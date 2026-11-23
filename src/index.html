@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EKO Labs — Estudio de desarrollo e innovación digital</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <script src="./scripts/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navegación principal">
+      <a href="#hero" class="brand">
+        <svg class="brand__emblem" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22D3EE" />
+              <stop offset="100%" stop-color="#D946EF" />
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="13" fill="none" stroke="url(#brandGrad)" stroke-width="3.5" />
+          <circle cx="16" cy="16" r="5" fill="url(#brandGrad)" />
+        </svg>
+        <span class="brand__wordmark">
+          <strong class="brand__eko">EKO</strong>
+          <span class="brand__labs">Labs</span>
+        </span>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
+        </svg>
+      </button>
+
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+        <li><a href="#proceso" class="nav-link">Proceso</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li class="nav-menu__cta">
+          <a href="#contacto" class="btn btn--magenta nav-cta">Iniciar proyecto ↗</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow">ESTUDIO DE DESARROLLO E INNOVACIÓN DIGITAL</p>
+          <h1 class="hero__title">Estudio de desarrollo e innovación digital</h1>
+          <p class="hero__subtitle">Aceleramos el crecimiento de tu negocio construyendo su ecosistema digital. Desde plataformas web de alto rendimiento hasta aplicaciones móviles y software a medida.</p>
+          <div class="hero__actions">
+            <a href="#contacto" class="btn btn--cyan">Cotizar proyecto →</a>
+            <a href="#servicios" class="btn btn--dark">Explorar soluciones ⌄</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            id="hero-3d-img"
+            src="./assets/hero-3d.svg"
+            alt="Render 3D abstracto luminoso de ecosistema digital EKO Labs"
+            width="520"
+            height="420"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section section--bento">
+      <div class="container">
+        <div class="section__header section__header--bento">
+          <span class="section__eyebrow">SOLUCIONES</span>
+          <h2 class="section__title">El ecosistema digital de tu empresa, bajo un mismo techo</h2>
+          <p class="section__intro">Diseñamos, desarrollamos y escalamos productos digitales de alto impacto enfocándonos en resultados medibles.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--1 bento-card--cyan">
+            <div class="bento-card__top">
+              <span class="bento-card__badge">01 · WEB &amp; E-COMMERCE</span>
+              <button
+                type="button"
+                class="bento-card__cta"
+                data-project="Desarrollo Web Estratégico"
+                aria-label="Cotizar Desarrollo Web Estratégico"
+              >↗</button>
+            </div>
+            <div class="bento-card__body bento-card__body--split">
+              <div class="bento-card__copy">
+                <h3 class="bento-card__title">Desarrollo Web Estratégico</h3>
+                <p class="bento-card__desc">Creamos landing pages de alta conversión, sitios corporativos y plataformas e-commerce enfocadas en rendimiento, velocidad y resultados.</p>
+                <ul class="bento-card__tags" aria-label="Capacidades de Desarrollo Web Estratégico">
+                  <li class="bento-tag">Landing Pages</li>
+                  <li class="bento-tag">E-Commerce</li>
+                  <li class="bento-tag">Web Apps</li>
+                </ul>
+              </div>
+              <div class="bento-card__media">
+                <img
+                  src="./assets/mockup-web.webp"
+                  alt="Mockup de laptop y móvil mostrando plataforma web y e-commerce de alto rendimiento"
+                  loading="lazy"
+                  decoding="async"
+                  width="640"
+                  height="358"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--2 bento-card--cyan">
+            <div class="bento-card__top">
+              <span class="bento-card__badge">02 · APPS MÓVILES</span>
+              <button
+                type="button"
+                class="bento-card__cta"
+                data-project="Aplicaciones Móviles"
+                aria-label="Cotizar Aplicaciones Móviles"
+              >↗</button>
+            </div>
+            <div class="bento-card__body bento-card__body--split-compact">
+              <div class="bento-card__copy">
+                <h3 class="bento-card__title">Aplicaciones Móviles</h3>
+                <p class="bento-card__desc">Apps nativas y multiplataforma fluidas, intuitivas y listas para escalar en el bolsillo de tus usuarios.</p>
+              </div>
+              <div class="bento-card__media bento-card__media--phone">
+                <img
+                  src="./assets/mockup-mobile.webp"
+                  alt="Mockup de smartphone con interfaz UI moderna de aplicación móvil"
+                  loading="lazy"
+                  decoding="async"
+                  width="420"
+                  height="563"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--3 bento-card--magenta">
+            <div class="bento-card__top">
+              <span class="bento-card__badge">03 · DISEÑO &amp; PRODUCTO</span>
+              <button
+                type="button"
+                class="bento-card__cta"
+                data-project="Consultoría UX/UI e Innovación"
+                aria-label="Cotizar Consultoría UX/UI e Innovación"
+              >↗</button>
+            </div>
+            <div class="bento-card__body bento-card__body--split-compact">
+              <div class="bento-card__copy">
+                <h3 class="bento-card__title">Consultoría UX/UI e Innovación</h3>
+                <p class="bento-card__desc">Analizamos tus flujos de venta, creamos prototipos interactivos para validar ideas antes de programar y reducir riesgos.</p>
+              </div>
+              <div class="bento-card__media bento-card__media--layers">
+                <img
+                  src="./assets/mockup-ux-layers.webp"
+                  alt="Visual de capas 3D apiladas representando arquitectura de diseño UX/UI"
+                  loading="lazy"
+                  decoding="async"
+                  width="480"
+                  height="480"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--4 bento-card--cyan">
+            <div class="bento-card__top">
+              <span class="bento-card__badge">04 · INGENIERÍA</span>
+              <button
+                type="button"
+                class="bento-card__cta"
+                data-project="Software a Medida y Arquitectura"
+                aria-label="Cotizar Software a Medida y Arquitectura"
+              >↗</button>
+            </div>
+            <div class="bento-card__body">
+              <div class="bento-card__copy">
+                <h3 class="bento-card__title">Software a Medida y Arquitectura</h3>
+                <p class="bento-card__desc">Digitalizamos procesos complejos mediante paneles administrativos, sistemas internos y arquitecturas escalables.</p>
+              </div>
+              <ul class="bento-card__tags" aria-label="Capacidades de Software a Medida">
+                <li class="bento-tag">APIs</li>
+                <li class="bento-tag">Dashboards</li>
+                <li class="bento-tag">Cloud</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--5 bento-card--magenta">
+            <div class="bento-card__top">
+              <span class="bento-card__badge">05 · AUTOMATIZACIÓN</span>
+              <button
+                type="button"
+                class="bento-card__cta"
+                data-project="Soluciones con IA"
+                aria-label="Cotizar Soluciones con IA"
+              >↗</button>
+            </div>
+            <div class="bento-card__body">
+              <div class="bento-card__copy">
+                <h3 class="bento-card__title">Soluciones con IA</h3>
+                <p class="bento-card__desc">Integramos inteligencia artificial y automatización en flujos operativos con foco en impacto medible.</p>
+              </div>
+              <ul class="bento-card__tags" aria-label="Capacidades de Inteligencia Artificial">
+                <li class="bento-tag">Agentes IA</li>
+                <li class="bento-tag">LLMs</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section" aria-labelledby="proyectos-title">
+      <div class="container">
+        <div class="projects-header">
+          <p class="projects-eyebrow">PORTAFOLIO &amp; CASOS DE ÉXITO</p>
+          <h2 id="proyectos-title" class="projects-title">Resultados diseñados con estrategia y código</h2>
+          <p class="projects-subtitle">Casos reales donde combinamos diseño centrado en el usuario e ingeniería robusta.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-card__media">
+              <img
+                src="assets/project-saas.webp"
+                alt="Visual 3D de capas apiladas representando la arquitectura de la Plataforma SaaS B2B"
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="project-card__img"
+              />
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__category">SOFTWARE A MEDIDA · SAAS</p>
+              <h3 class="project-card__title">Plataforma SaaS B2B</h3>
+              <p class="project-card__desc">Rediseñamos flujos operativos críticos y paneles en tiempo real, reduciendo 40% los tiempos de gestión y mejorando la retención de equipos.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media">
+              <img
+                src="assets/project-ecommerce.webp"
+                alt="Visual 3D de cápsula luminosa representando la arquitectura de Comercio digital"
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="project-card__img"
+              />
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__category">DESARROLLO WEB · E-COMMERCE</p>
+              <h3 class="project-card__title">Comercio digital</h3>
+              <p class="project-card__desc">Optimizamos el catálogo, checkout en un paso y rendimiento web, logrando +32% en tasa de conversión y cargas por debajo de 1.2 segundos.</p>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card__media">
+              <img
+                src="assets/project-mobile.webp"
+                alt="Visual 3D de capas apiladas representando la interfaz de la Aplicación de servicios"
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="project-card__img"
+              />
+            </div>
+            <div class="project-card__body">
+              <p class="project-card__category">APP MÓVIL · UX/UI</p>
+              <h3 class="project-card__title">Aplicación de servicios</h3>
+              <p class="project-card__desc">Diseñamos una experiencia móvil fluida para descubrir, solicitar y dar seguimiento a servicios en tiempo real con 98% de satisfacción.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="process-layout">
+          <div class="process-intro">
+            <p class="process-intro__eyebrow">NUESTRO PROCESO</p>
+            <h2 id="proceso-title" class="process-intro__title">De la idea al lanzamiento, sin improvisaciones.</h2>
+            <p class="process-intro__desc">Un marco de trabajo ágil y transparente diseñado para minimizar riesgos, validar rápido y entregar software listo para escalar.</p>
+          </div>
+
+          <ol class="process-list">
+            <li class="process-step">
+              <span class="process-step__num">01</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Descubrimiento &amp; Estrategia</h3>
+                <p class="process-step__desc">Analizamos tus objetivos de negocio, usuarios y requerimientos técnicos para definir un alcance claro, prioridades y hoja de ruta sin ambigüedades.</p>
+              </div>
+              <span class="process-step__arrow" aria-hidden="true">↗</span>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__num">02</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Prototipado UX/UI &amp; Validación</h3>
+                <p class="process-step__desc">Diseñamos flujos y prototipos visuales interactivos para validar la experiencia de usuario y las decisiones clave antes de escribir una línea de código.</p>
+              </div>
+              <span class="process-step__arrow" aria-hidden="true">↗</span>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__num">03</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Desarrollo &amp; Arquitectura</h3>
+                <p class="process-step__desc">Construimos con código limpio, arquitectura escalable, pruebas automatizadas e integraciones seguras bajo entregas iterativas y medibles.</p>
+              </div>
+              <span class="process-step__arrow" aria-hidden="true">↗</span>
+            </li>
+
+            <li class="process-step">
+              <span class="process-step__num">04</span>
+              <div class="process-step__body">
+                <h3 class="process-step__title">Lanzamiento &amp; Evolución</h3>
+                <p class="process-step__desc">Desplegamos a producción con monitoreo continuo, métricas de rendimiento y soporte evolutivo para acompañar el crecimiento del producto.</p>
+              </div>
+              <span class="process-step__arrow" aria-hidden="true">↗</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tech-strip">
+          <p class="tech-strip__label">TECNOLOGÍAS CON LAS QUE CONSTRUIMOS</p>
+          <ul class="tech-list">
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5.5 2H8v4H5.5a2 2 0 1 1 0-4Zm2.5 0h2.5a2 2 0 1 1 0 4H8V2Zm-2.5 4H8v4H5.5a2 2 0 1 1 0-4Zm0 4H8v2a2 2 0 1 1-2.5-2Zm5-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+              <span>Figma</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="1.4" fill="currentColor"/>
+                <ellipse cx="8" cy="8" rx="6.2" ry="2.4" stroke="currentColor" stroke-width="1.2"/>
+                <ellipse cx="8" cy="8" rx="6.2" ry="2.4" transform="rotate(60 8 8)" stroke="currentColor" stroke-width="1.2"/>
+                <ellipse cx="8" cy="8" rx="6.2" ry="2.4" transform="rotate(120 8 8)" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+              <span>React</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M5.75 10.5V5.5l4.75 6V5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Next.js</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 1.8 13.4 4.9v6.2L8 14.2 2.6 11.1V4.9L8 1.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M8 5.2v5.6M5.5 6.6 8 5.2l2.5 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Node.js</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M4.8 6.8h3.4M6.5 6.8v4.5M11.6 7.3c-.4-.4-1.2-.5-1.7-.1-.5.4-.4 1.1.2 1.4l1.1.4c.7.3.8 1.1.2 1.6-.6.5-1.5.4-2-.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>TypeScript</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M9.2 2.2 3.5 8l1.8 1.8 7.5-7.6H9.2Zm0 5.8L6 11.2l3.2 3.1h3.6l-3.1-3.1L12.8 8H9.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              </svg>
+              <span>Flutter</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.2c-2 0-2.5.9-2.5 2.1v1.4h5v.7H4.3C3 6.4 2.2 7.2 2.2 8.9c0 1.7.8 2.5 2.1 2.5h1.2V9.8c0-1.1.9-2 2-2h3c1 0 1.7-.7 1.7-1.7V4.3c0-1.2-.7-2.1-2.2-2.1H8Zm0 11.6c2 0 2.5-.9 2.5-2.1v-1.4h-5v-.7h6.2c1.3 0 2.1-.8 2.1-2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Python</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.6 9.5a2.6 2.6 0 0 1 .4-5.1 3.3 3.3 0 0 1 6.3.8 2.3 2.3 0 0 1 .3 4.5H4.6Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M3.2 12.2c2.8 1.4 6.8 1.4 9.6 0M11.6 11.5l1.3.6-.5 1.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>AWS</span>
+            </li>
+            <li class="tech-pill">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="2.1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M8 2.2v3.7M8 10.1v3.7M3 5.1l3.2 1.8M9.8 9.1 13 10.9M13 5.1 9.8 6.9M6.2 9.1 3 10.9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <span>OpenAI</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="section">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Sobre EKO Labs</h2>
+          <p class="section__intro">Somos un estudio especializado en desarrollo de software, arquitectura digital y diseño UX/UI. Trabajamos como socio tecnológico para startups y empresas que buscan productos sólidos, veloces y orientados a resultados medibles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Preguntas frecuentes</h2>
+          <p class="section__intro">Respuestas claras sobre cómo iniciamos y ejecutamos cada proyecto digital.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Qué tipo de proyectos desarrolla EKO Labs?</summary>
+            <p>Desarrollamos plataformas web estratégicas, aplicaciones móviles, software a medida y consultoría UX/UI con integración de Inteligencia Artificial.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo iniciamos una cotización o diagnóstico?</summary>
+            <p>Completa el formulario en la sección de contacto y nuestro equipo te contactará en menos de 24 horas para agendar una sesión de descubrimiento.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Pueden integrarse con sistemas o equipos existentes?</summary>
+            <p>Sí, diseñamos arquitecturas modulares compatibles con tus APIs, bases de datos y flujos operativos actuales.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--contact" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-intro">
+            <h2 id="contacto-title" class="contact-title">Tu próxima idea. Nuestro próximo reto.</h2>
+            <p class="contact-subtitle">Cuéntanos sobre tu proyecto y te responderemos en menos de 24 horas con una propuesta estratégica.</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card__header">
+              <h3 class="contact-card__title">Cuéntanos qué imaginas</h3>
+              <span class="contact-card__accent" aria-hidden="true">↗</span>
+            </div>
+
+            <form id="contact-form" class="contact-form" data-endpoint="/api/contact" novalidate>
+              <div class="form-row--2col">
+                <div class="form-field">
+                  <label for="contact-name" class="form-label">Nombre</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    class="form-control"
+                    required
+                    maxlength="120"
+                    autocomplete="name"
+                    placeholder="Tu nombre"
+                  />
+                  <p id="error-contact-name" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email" class="form-label">Correo electrónico</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    class="form-control"
+                    required
+                    maxlength="254"
+                    autocomplete="email"
+                    placeholder="nombre@empresa.com"
+                  />
+                  <p id="error-contact-email" class="form-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-row--2col">
+                <div class="form-field">
+                  <label for="contact-type" class="form-label">Tipo de proyecto</label>
+                  <select id="contact-type" name="projectType" class="form-control" required>
+                    <option value="">Selecciona una opción</option>
+                    <option value="Desarrollo Web Estratégico">Desarrollo Web Estratégico</option>
+                    <option value="Aplicaciones Móviles">Aplicaciones Móviles</option>
+                    <option value="Software a Medida y Arquitectura">Software a Medida y Arquitectura</option>
+                    <option value="Consultoría UX/UI e Innovación">Consultoría UX/UI e Innovación</option>
+                    <option value="Ecosistema Completo">Ecosistema Completo</option>
+                    <option value="Soluciones con IA">Soluciones con IA</option>
+                  </select>
+                  <p id="error-contact-type" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-budget" class="form-label">Presupuesto estimado</label>
+                  <select id="contact-budget" name="budget" class="form-control" required>
+                    <option value="">Rango de inversión</option>
+                    <option value="Menos de $3,000 USD">Menos de $3,000 USD</option>
+                    <option value="$3,000 - $8,000 USD">$3,000 - $8,000 USD</option>
+                    <option value="$8,000 - $15,000 USD">$8,000 - $15,000 USD</option>
+                    <option value="Más de $15,000 USD">Más de $15,000 USD</option>
+                  </select>
+                  <p id="error-contact-budget" class="form-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-company" class="form-label">Empresa o proyecto (opcional)</label>
+                <input
+                  id="contact-company"
+                  name="company"
+                  type="text"
+                  class="form-control"
+                  maxlength="120"
+                  autocomplete="organization"
+                  placeholder="Nombre de tu organización"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Detalles del proyecto</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  class="form-control"
+                  required
+                  maxlength="1000"
+                  placeholder="Cuéntanos tus objetivos, plazos o funcionalidades clave..."
+                ></textarea>
+                <p id="contact-message-limit" class="form-hint" role="status" aria-live="polite"></p>
+                <p id="error-contact-message" class="form-error" role="alert"></p>
+              </div>
+
+              <p class="form-legal">Al enviar este formulario aceptas nuestra política de privacidad.</p>
+
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+              <div class="form-actions">
+                <button id="contact-submit" type="submit" class="btn btn--cyan">Enviar mensaje →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cierre" class="section closing-callout" aria-labelledby="closing-title">
+      <div class="container">
+        <p class="closing-callout__eyebrow">¿LISTO PARA EMPEZAR?</p>
+        <h2 id="closing-title" class="closing-callout__title">Let's build something that moves you forward.</h2>
+        <p class="closing-callout__subtitle">Transformemos tu visión en un producto digital escalable y de alto rendimiento.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bar">
+      <a href="#hero" class="brand footer-brand" aria-label="EKO Labs - Volver al inicio">
+        <svg class="brand__emblem" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="footerBrandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22D3EE" />
+              <stop offset="100%" stop-color="#D946EF" />
+            </linearGradient>
+          </defs>
+          <circle cx="16" cy="16" r="13" fill="none" stroke="url(#footerBrandGrad)" stroke-width="3.5" />
+          <circle cx="16" cy="16" r="5" fill="url(#footerBrandGrad)" />
+        </svg>
+        <span class="brand__wordmark">
+          <strong class="brand__eko">EKO</strong>
+          <span class="brand__labs">Labs</span>
+        </span>
+      </a>
+
+      <nav class="footer-nav" aria-label="Navegación secundaria">
+        <ul class="footer-nav__list">
+          <li><a href="#servicios" class="footer-nav__link">Servicios</a></li>
+          <li><a href="#proyectos" class="footer-nav__link">Proyectos</a></li>
+          <li><a href="#proceso" class="footer-nav__link">Proceso</a></li>
+          <li><a href="#nosotros" class="footer-nav__link">Nosotros</a></li>
+          <li><a href="#faq" class="footer-nav__link">FAQ</a></li>
+        </ul>
+        <a href="#contacto" class="btn btn--magenta footer-cta">Iniciar proyecto ↗</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 EKO Labs. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

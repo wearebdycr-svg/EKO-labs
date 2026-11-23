@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" width="520" height="420" role="img" aria-label="Render 3D abstracto luminoso de ecosistema digital EKO Labs">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.14" />
+      <stop offset="75%" stop-color="#D946EF" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#06060D" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="torusOuter" x1="12%" y1="15%" x2="88%" y2="85%">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="38%" stop-color="#38BDF8" />
+      <stop offset="68%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#D946EF" />
+    </linearGradient>
+
+    <linearGradient id="torusInner" x1="85%" y1="10%" x2="15%" y2="90%">
+      <stop offset="0%" stop-color="#D946EF" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#A855F7" stop-opacity="0.85" />
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.95" />
+    </linearGradient>
+
+    <linearGradient id="glassHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.75" />
+      <stop offset="45%" stop-color="#22D3EE" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#D946EF" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="coreOrb" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.9" />
+      <stop offset="28%" stop-color="#22D3EE" stop-opacity="0.75" />
+      <stop offset="65%" stop-color="#6366F1" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#06060D" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="ambientBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+  </defs>
+
+  <rect width="520" height="420" fill="#06060D" />
+  <ellipse cx="260" cy="210" rx="210" ry="165" fill="url(#bgGlow)" />
+
+  <!-- Ambient blurred aura behind the glass torus -->
+  <g filter="url(#ambientBlur)" opacity="0.55">
+    <ellipse cx="260" cy="210" rx="140" ry="96" transform="rotate(-18 260 210)" fill="none" stroke="url(#torusOuter)" stroke-width="34" />
+  </g>
+
+  <!-- Primary 3D Glass Torus Ring -->
+  <g filter="url(#softGlow)">
+    <ellipse cx="260" cy="210" rx="142" ry="92" transform="rotate(-18 260 210)" fill="none" stroke="url(#torusOuter)" stroke-width="32" />
+    <ellipse cx="260" cy="210" rx="124" ry="74" transform="rotate(-18 260 210)" fill="none" stroke="url(#torusInner)" stroke-width="10" opacity="0.85" />
+  </g>
+
+  <!-- Specular Glass Highlight Arcs -->
+  <path d="M 142 184 A 142 92 -18 0 1 364 148" fill="none" stroke="url(#glassHighlight)" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+  <path d="M 176 268 A 142 92 -18 0 0 382 232" fill="none" stroke="url(#glassHighlight)" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+  <!-- Secondary Orbital Ring -->
+  <ellipse cx="260" cy="210" rx="168" ry="62" transform="rotate(24 260 210)" fill="none" stroke="url(#torusInner)" stroke-width="3" opacity="0.65" />
+
+  <!-- Luminous Core Node -->
+  <circle cx="260" cy="210" r="34" fill="url(#coreOrb)" />
+  <circle cx="260" cy="210" r="10" fill="#F8FAFC" opacity="0.9" />
+
+  <!-- Orbital Accent Nodes -->
+  <circle cx="118" cy="186" r="5" fill="#22D3EE" />
+  <circle cx="402" cy="234" r="5" fill="#D946EF" />
+  <circle cx="322" cy="112" r="3.5" fill="#F8FAFC" opacity="0.8" />
+</svg>

@@ -1,0 +1,13 @@
+{
+  "project_name": "EKO Labs",
+  "workflow": {
+    "mode": "standard",
+    "auto_commit": false,
+    "research": false,
+    "verification": true
+  },
+  "stack": {
+    "frontend": "HTML5, CSS3 (Grid/Flexbox, CSS Variables), Vanilla JavaScript",
+    "testing": "Playwright"
+  }
+}
