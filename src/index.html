@@ -561,6 +561,10 @@
             </div>
 
             <form id="contact-form" class="contact-form" data-endpoint="/api/contact" novalidate>
+              <div class="form-honeypot" aria-hidden="true">
+                <label for="contact-website">Sitio web</label>
+                <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="form-row--2col">
                 <div class="form-field">
                   <label for="contact-name" class="form-label">Nombre</label>

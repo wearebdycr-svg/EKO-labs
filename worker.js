@@ -1,4 +1,16 @@
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ALLOWED_ORIGINS = new Set([
+  'https://ekolabs.com.co',
+  'https://www.ekolabs.com.co',
+  'https://eko-labs.wearebdycr.workers.dev',
+]);
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return false;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return origin.startsWith('http://127.0.0.1:') || origin.startsWith('http://localhost:');
+}
 
 function jsonResponse(body, status) {
   return new Response(JSON.stringify(body), {
@@ -24,6 +36,20 @@ function parseRecipients(raw) {
 }
 
 async function handleContactPost(request, env) {
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ error: 'Origen no autorizado.' }, 403);
+  }
+
+  const contentType = request.headers.get('Content-Type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return jsonResponse({ error: 'Content-Type inválido.' }, 415);
+  }
+
+  const contentLength = Number(request.headers.get('Content-Length') || '0');
+  if (contentLength > 8192) {
+    return jsonResponse({ error: 'Solicitud demasiado grande.' }, 413);
+  }
+
   let data;
   try {
     data = await request.json();
@@ -33,6 +59,10 @@ async function handleContactPost(request, env) {
 
   if (!data || typeof data !== 'object') {
     return jsonResponse({ error: 'Solicitud inválida.' }, 400);
+  }
+
+  if (typeof data.website === 'string' && data.website.trim().length > 0) {
+    return jsonResponse({ ok: true }, 200);
   }
 
   const name = sanitizeText(data.name, 120);

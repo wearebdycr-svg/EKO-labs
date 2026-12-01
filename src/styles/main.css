@@ -1269,6 +1269,16 @@ section[id] {
   gap: var(--space-4);
 }
 
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-row--2col {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

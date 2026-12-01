@@ -255,6 +255,7 @@
       }
 
       var endpoint = resolveSafeEndpoint(form.getAttribute("data-endpoint"));
+      var websiteInput = document.getElementById("contact-website");
       var payload = {
         name: nameInput.value.trim(),
         email: emailInput.value.trim(),
@@ -262,6 +263,7 @@
         budget: budgetSelect.value,
         company: companyInput ? companyInput.value.trim() : "",
         message: messageInput.value.trim(),
+        website: websiteInput ? websiteInput.value.trim() : "",
       };
 
       isSubmitting = true;
