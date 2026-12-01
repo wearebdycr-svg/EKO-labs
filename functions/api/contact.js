@@ -42,7 +42,12 @@ export async function onRequestPost(context) {
     return jsonResponse({ error: 'Completa todos los campos obligatorios correctamente.' }, 400);
   }
 
-  if (env.RESEND_API_KEY && env.CONTACT_TO_EMAIL) {
+  const recipients = (env.CONTACT_TO_EMAIL || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter((item) => EMAIL_RE.test(item));
+
+  if (env.RESEND_API_KEY && recipients.length > 0) {
     const fromAddress = env.CONTACT_FROM_EMAIL || 'EKO Labs <onboarding@resend.dev>';
     const textBody = [
       `Nombre: ${name}`,
@@ -63,7 +68,7 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         from: fromAddress,
-        to: [env.CONTACT_TO_EMAIL],
+        to: recipients,
         reply_to: email,
         subject: `[EKO Labs] Nuevo contacto: ${projectType} — ${name}`,
         text: textBody,
