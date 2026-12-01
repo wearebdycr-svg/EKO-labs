@@ -122,7 +122,7 @@ test.describe('HU-EKOLabs-01: EKO Labs Landing Page', () => {
   });
 
   test('Escenario 4A — Resiliencia 3D ante error HTTP 500', async ({ page, viewport }) => {
-    await page.route('**/assets/hero-3d.svg', (route) =>
+    await page.route('**/assets/hero-3d.jpg', (route) =>
       route.fulfill({ status: 500, body: 'Error' })
     );
 
@@ -155,7 +155,7 @@ test.describe('HU-EKOLabs-01: EKO Labs Landing Page', () => {
     await page.clock.install();
 
     // Keep the SVG request pending beyond the 3000ms threshold
-    await page.route('**/assets/hero-3d.svg', () => {});
+    await page.route('**/assets/hero-3d.jpg', () => {});
 
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await page.clock.runFor(3100);

@@ -16,7 +16,7 @@ const EXPECTED_CARDS = [
   {
     category: 'APP MÓVIL · UX/UI',
     title: 'Aplicación de servicios',
-    srcPart: 'project-mobile.webp',
+    srcPart: 'project-mobile.svg',
   },
 ];
 

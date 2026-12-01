@@ -367,12 +367,169 @@
     });
   }
 
+  function initFaqAccordion() {
+    var faqItems = document.querySelectorAll("#faq .faq-item");
+    if (faqItems.length === 0) return;
+
+    faqItems.forEach(function (item) {
+      item.addEventListener("toggle", function () {
+        if (!item.open) return;
+        faqItems.forEach(function (other) {
+          if (other !== item && other.open) {
+            other.open = false;
+          }
+        });
+      });
+    });
+  }
+
+  function initCursorParticles() {
+    var hero = document.getElementById("hero");
+    var canvas = document.getElementById("cursor-particles");
+    if (!hero || !canvas || !canvas.getContext) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var width = 0;
+    var height = 0;
+    var dots = [];
+    var spacing = 28;
+    var pointer = { x: 0, y: 0, inside: false };
+    var center = { x: 0, y: 0 };
+    var time = 0;
+
+    function buildDots() {
+      dots = [];
+      var cols = Math.ceil(width / spacing) + 2;
+      var rows = Math.ceil(height / spacing) + 2;
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var jx = (Math.random() - 0.5) * spacing * 0.65;
+          var jy = (Math.random() - 0.5) * spacing * 0.65;
+          dots.push({
+            x: c * spacing + jx,
+            y: r * spacing + jy,
+            phase: Math.random() * Math.PI * 2,
+            len: 3.5 + Math.random() * 3.5,
+            thick: 1.6 + Math.random() * 0.8,
+          });
+        }
+      }
+    }
+
+    function resize() {
+      var rect = hero.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!pointer.inside) {
+        pointer.x = width * 0.34;
+        pointer.y = height * 0.5;
+        center.x = pointer.x;
+        center.y = pointer.y;
+      }
+      buildDots();
+    }
+
+    function colorForAngle(angle) {
+      var norm = (Math.cos(angle) + 1) * 0.5;
+      if (norm < 0.35) {
+        return "#EE6CD4";
+      } else if (norm < 0.6) {
+        return "#A189FF";
+      } else if (norm < 0.82) {
+        return "#4568FF";
+      }
+      return "#84D8FF";
+    }
+
+    function render() {
+      time += 0.02;
+      ctx.clearRect(0, 0, width, height);
+
+      var targetX = pointer.inside ? pointer.x : width * 0.34;
+      var targetY = pointer.inside ? pointer.y : height * 0.5;
+      center.x += (targetX - center.x) * 0.09;
+      center.y += (targetY - center.y) * 0.09;
+
+      var innerClear = 70;
+      var peakRadius = 175;
+      var outerFade = 340;
+
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var dx = d.x - center.x;
+        var dy = d.y - center.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < innerClear || dist > outerFade) continue;
+
+        var alpha = 0;
+        if (dist < peakRadius) {
+          alpha = (dist - innerClear) / (peakRadius - innerClear);
+        } else {
+          alpha = 1 - (dist - peakRadius) / (outerFade - peakRadius);
+        }
+
+        alpha = Math.max(0, Math.min(1, alpha));
+        var wave = 0.72 + 0.28 * Math.sin(time + d.phase - dist * 0.02);
+        var finalAlpha = alpha * alpha * 0.78 * wave;
+        if (finalAlpha < 0.02) continue;
+
+        var angle = Math.atan2(dy, dx);
+        var push = (1 - dist / outerFade) * 10 * Math.sin(time + d.phase);
+        var px = d.x + Math.cos(angle) * push;
+        var py = d.y + Math.sin(angle) * push;
+
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(angle);
+        ctx.globalAlpha = finalAlpha;
+        ctx.fillStyle = colorForAngle(angle);
+        var halfLen = (d.len * (0.65 + alpha * 0.55)) * 0.5;
+        ctx.beginPath();
+        ctx.roundRect(-halfLen, -d.thick * 0.5, halfLen * 2, d.thick, d.thick * 0.5);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      window.requestAnimationFrame(render);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    hero.addEventListener(
+      "pointermove",
+      function (event) {
+        if (event.pointerType && event.pointerType !== "mouse") return;
+        var rect = hero.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.inside = true;
+      },
+      { passive: true }
+    );
+
+    hero.addEventListener("pointerleave", function () {
+      pointer.inside = false;
+    });
+
+    window.requestAnimationFrame(render);
+  }
+
   function init() {
     initMobileMenu();
     initHeroVisualResilience();
     initBentoGridCtas();
     initContactForm();
     initFooterCta();
+    initFaqAccordion();
+    initCursorParticles();
   }
 
   if (document.readyState === "loading") {

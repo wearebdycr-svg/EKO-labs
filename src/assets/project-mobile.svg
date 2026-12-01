@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Geometría de sistema: tres planos superpuestos representando arquitectura móvil y UX/UI">
+  <defs>
+    <radialGradient id="sysGlow" cx="55%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#4568FF" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#A189FF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#111129" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="planeTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84D8FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#4568FF" stop-opacity="0.12" />
+    </linearGradient>
+    <linearGradient id="planeMid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A189FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#4568FF" stop-opacity="0.12" />
+    </linearGradient>
+    <linearGradient id="planeBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4568FF" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#F278D6" stop-opacity="0.10" />
+    </linearGradient>
+    <linearGradient id="strokeTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#84D8FF" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#A189FF" stop-opacity="0.7" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="#111129" />
+  <rect width="800" height="500" fill="url(#sysGlow)" />
+
+  <!-- Subtle technical coordinate label -->
+  <text x="56" y="64" fill="#A6AABB" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" opacity="0.7">ΔX 24 / ΔY 38</text>
+
+  <!-- Geometría / sistema: 3 overlapping planes (scaled 1.6x from 242x88, radius 18 -> 387x141, rx 28, ΔX 38 / ΔY 60) -->
+  <!-- Base plane -->
+  <rect x="168" y="218" width="387" height="141" rx="28" fill="url(#planeBase)" stroke="#4568FF" stroke-opacity="0.65" stroke-width="1.5" />
+  <!-- Logic plane -->
+  <rect x="206" y="158" width="387" height="141" rx="28" fill="url(#planeMid)" stroke="#A189FF" stroke-opacity="0.7" stroke-width="1.5" />
+  <!-- UI plane -->
+  <rect x="244" y="98" width="387" height="141" rx="28" fill="url(#planeTop)" stroke="url(#strokeTop)" stroke-width="1.75" />
+
+  <!-- Layer annotation -->
+  <text x="560" y="428" fill="#A6AABB" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2" opacity="0.7">BASE / LÓGICA / UI</text>
+</svg>

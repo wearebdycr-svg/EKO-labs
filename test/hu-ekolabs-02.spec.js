@@ -170,7 +170,7 @@ test.describe('HU-EKOLabs-02: Bento Grid de Pilares Comerciales', () => {
     expect(noHorizontalOverflow).toBe(true);
   });
 
-  test('Escenario 4 — Hover/Focus-Within resalta borde (rgba(34, 211, 238, 0.5)) y aria-label accesible', async ({ page }) => {
+  test('Escenario 4 — Hover/Focus-Within resalta borde (rgba(132, 216, 255, 0.6)) y aria-label accesible', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const expectedLabels = [
@@ -191,13 +191,13 @@ test.describe('HU-EKOLabs-02: Bento Grid de Pilares Comerciales', () => {
 
       await cta.scrollIntoViewIfNeeded();
       await card.hover();
-      await expect(card).toHaveCSS('border-color', 'rgba(34, 211, 238, 0.5)');
+      await expect(card).toHaveCSS('border-color', 'rgba(132, 216, 255, 0.6)');
 
       await page.mouse.move(0, 0);
       await cta.focus();
 
       // Esperar a que la transición de borde CSS termine
-      await expect(card).toHaveCSS('border-color', 'rgba(34, 211, 238, 0.5)');
+      await expect(card).toHaveCSS('border-color', 'rgba(132, 216, 255, 0.6)');
     }
   });
 });
