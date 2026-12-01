@@ -5,5 +5,13 @@
   "assets": {
     "directory": "./src",
     "binding": "ASSETS"
+  },
+  "env": {
+    "qa": {
+      "name": "eko-labs-qa",
+      "vars": {
+        "ENVIRONMENT": "qa"
+      }
+    }
   }
 }

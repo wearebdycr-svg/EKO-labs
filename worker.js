@@ -3,6 +3,8 @@ const ALLOWED_ORIGINS = new Set([
   'https://ekolabs.com.co',
   'https://www.ekolabs.com.co',
   'https://eko-labs.wearebdycr.workers.dev',
+  'https://qa.ekolabs.com.co',
+  'https://eko-labs-qa.wearebdycr.workers.dev',
 ]);
 
 function isAllowedOrigin(request) {
@@ -141,6 +143,17 @@ export default {
       return jsonResponse({ error: 'Method Not Allowed' }, 405);
     }
 
-    return env.ASSETS.fetch(request);
+    const assetResponse = await env.ASSETS.fetch(request);
+    if (env.ENVIRONMENT === 'qa') {
+      const headers = new Headers(assetResponse.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(assetResponse.body, {
+        status: assetResponse.status,
+        statusText: assetResponse.statusText,
+        headers,
+      });
+    }
+
+    return assetResponse;
   },
 };

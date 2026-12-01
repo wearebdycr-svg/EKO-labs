@@ -1,0 +1,24 @@
+stages:
+  - deploy
+
+deploy_qa:
+  stage: deploy
+  image: node:20-alpine
+  environment:
+    name: qa
+    url: https://qa.ekolabs.com.co
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop"'
+  script:
+    - npx --yes wrangler deploy --env qa
+
+deploy_pdn:
+  stage: deploy
+  image: node:20-alpine
+  environment:
+    name: production
+    url: https://ekolabs.com.co
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    - npx --yes wrangler deploy
